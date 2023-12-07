@@ -1,0 +1,17 @@
+---
+dependencies: []
+
+galaxy_info:
+  authors:
+    - "Sylvain Leroy <sylvain.leroy@eternilab.com>"
+  description: Gajim is a Decentralized Messaging to connect to your contacts using a server/protocole of your choice.
+  company: "Eternilab"
+  license:
+    - "MIT"
+  platforms:
+    - name: Debian
+      versions:
+      - all
+  galaxy_tags:
+    - gajim
+    - messaging
