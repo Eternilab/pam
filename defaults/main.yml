@@ -6,13 +6,13 @@ pam_pkg_state: latest
 # Array of packages to install
 pam_apt_packages:
   - libpam-pwquality
-  - libpam-
-  - libpam-fprintd
+  - libpam-tmpdir
+  # - libpam-fprintd
 pam_pkg_packages:
   - pam
 
 pam_options:
-  pwquality: retry=5 difok=3 minlin=12 minclass=4 gecoscheck=1 dictcheck=1 usercheck=1 enforcing=1 enforce_for_root
+  pwquality: retry=3 difok=3 minlin=12 minclass=4 gecoscheck=1 dictcheck=1 usercheck=1 enforcing=1 enforce_for_root
 
   # TODO use /etc/security/access.conf to forbid local user to access its machines via SSH
   #      See https://wiki.archlinux.org/title/Security

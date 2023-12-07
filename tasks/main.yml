@@ -1,4 +1,4 @@
 ---
-- import_tasks: gajim.yml
+- import_tasks: pam.yml
   tags:
-    - gajim
+    - pam
