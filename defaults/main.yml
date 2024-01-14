@@ -7,7 +7,6 @@ pam_pkg_state: latest
 pam_apt_packages:
   - libpam-pwquality
   - libpam-tmpdir
-  # - libpam-fprintd
 pam_pkg_packages:
   - pam
 
