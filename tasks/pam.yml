@@ -4,24 +4,24 @@
   ansible.builtin.apt:
     state: "{{ pam_apt_state }}"
     name: "{{ pam_apt_packages }}"
-    autoclean: yes
-    autoremove: yes
-    force_apt_get: yes
-    update_cache: yes
+    autoclean: true
+    autoremove: true
+    force_apt_get: true
+    update_cache: true
     cache_valid_time: 3600
-    install_recommends: no
-  become: yes
+    install_recommends: false
+  become: true
   when: (ansible_facts['pkg_mgr'] == 'apt') and (ansible_facts['distribution'] == 'Debian')
   tags:
     - install
 
 ### Configuration
 - name: "Set pwquality module options"
-  lineinfile:
+  ansible.builtin.lineinfile:
     path: '{{ etc_path }}/pam.d/common-password'
     regexp: '^password\s+requisite\s+pam_pwquality.so.*$'
     line: "password       requisite                       pam_pwquality.so {{ pam_options.pwquality }}"
-  become: yes
+  become: true
   tags:
     - conf
 

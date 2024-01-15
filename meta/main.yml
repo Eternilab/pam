@@ -2,16 +2,17 @@
 dependencies: []
 
 galaxy_info:
-  authors:
-    - "Sylvain Leroy <sylvain.leroy@eternilab.com>"
-  description: Gajim is a Decentralized Messaging to connect to your contacts using a server/protocole of your choice.
+  role_name: pam
+  namespace: eternilab
+  author: "Sylvain Leroy <sylvain.leroy@eternilab.com>"
+  description: Pluggable Authentication Modules (PAM) contrôle les authentifications et les autorisations sur un système Linux.
+  min_ansible_version: "2.14"
   company: "Eternilab"
-  license:
-    - "MIT"
+  license: "MIT"
   platforms:
     - name: Debian
       versions:
-      - all
+        - all
   galaxy_tags:
-    - gajim
-    - messaging
+    - pam
+    - authentication

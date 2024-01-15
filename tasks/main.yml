@@ -1,4 +1,5 @@
 ---
-- import_tasks: pam.yml
+- name: "Handling pam role"
+  ansible.builtin.import_tasks: pam.yml
   tags:
     - pam
