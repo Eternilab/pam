@@ -8,3 +8,8 @@
   tags:
     - pwquality
     - pam
+- name: "Handling pkcs11 Cards for PAM"
+  ansible.builtin.import_tasks: pkcs11.yml
+  tags:
+    - pkcs11
+    - pam

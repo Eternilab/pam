@@ -30,7 +30,14 @@ pam_pwquality:
 # PAM pkcs11
 pam_apt_pkcs11:
   - libpam-pkcs11
-  - libpam-yubico
+  - opensc-pkcs11
+  # - libpam-yubico # This lib is not used, because it uses online server validation or challenge-response. As we want to use certificates, then we don't use that lib.
+
+### User defined variables for pkcs11 :
+# pkcs11_mapping:
+#   user: "Firstname Lastname"
+
+
 
 # TODO use /etc/security/access.conf to forbid local user to access its machines via SSH
 #      See https://wiki.archlinux.org/title/Security

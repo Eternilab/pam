@@ -1,0 +1,51 @@
+---
+### Installation
+- name: "Be sure pam for PKCS11 is installed (APT based)"
+  ansible.builtin.apt:
+    state: "{{ pam_apt_state }}"
+    name: "{{ pam_apt_pkcs11 }}"
+    autoclean: true
+    autoremove: true
+    force_apt_get: true
+    update_cache: true
+    cache_valid_time: 3600
+    install_recommends: false
+  become: true
+  when: (ansible_facts['pkg_mgr'] == 'apt') and (ansible_facts['distribution'] == 'Debian')
+  tags:
+    - install
+
+### Configuration
+- name: "Create pam_pkcs11 directory if it does not exist"
+  ansible.builtin.file:
+    path: "{{ etc_path }}/pam_pkcs11/"
+    state: directory
+    owner: root
+    group: "{{ root_group }}"
+    mode: '0755'
+  become: true
+  tags:
+    - conf
+
+- name: "Set pam_pkcs11 module options"
+  ansible.builtin.template:
+    src: "pam_pkcs11.conf.j2"
+    dest: "{{ etc_path }}/pam_pkcs11/pam_pkcs11.conf"
+    owner: root
+    group: "{{ root_group }}"
+    mode: '0644'
+  become: true
+  tags:
+    - conf
+
+- name: "Set pam_pkcs11 module options"
+  ansible.builtin.template:
+    src: "mapping_template.j2"
+    dest: "{{ etc_path }}/pam_pkcs11/cn_mapping"
+    owner: root
+    group: "{{ root_group }}"
+    mode: '0644'
+  become: true
+  with_dict: "{{ pkcs11_mapping }}"
+  tags:
+    - conf

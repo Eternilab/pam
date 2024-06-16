@@ -1,6 +1,6 @@
 ---
 ### Installation
-- name: "Be sure pam is installed (APT based)"
+- name: "Be sure pam_pwquality is installed (APT based)"
   ansible.builtin.apt:
     state: "{{ pam_apt_state }}"
     name: "{{ pam_apt_pwquality }}"
@@ -20,6 +20,8 @@
   ansible.builtin.file:
     path: "{{ etc_path }}/security/pwquality.conf.d/"
     state: directory
+    owner: root
+    group: "{{ root_group }}"
     mode: '0755'
   become: true
   tags:
