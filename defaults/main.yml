@@ -5,13 +5,33 @@ pam_pkg_state: latest
 
 # Array of packages to install
 pam_apt_packages:
-  - libpam-pwquality
+  - cracklib-runtime
   - libpam-tmpdir
 pam_pkg_packages:
   - pam
 
-pam_options:
-  pwquality: retry=3 difok=3 minlin=12 minclass=4 gecoscheck=1 dictcheck=1 usercheck=1 enforcing=1 enforce_for_root
+################
+# PAM pwquality
+pam_apt_pwquality:
+  - libpam-pwquality
 
-  # TODO use /etc/security/access.conf to forbid local user to access its machines via SSH
-  #      See https://wiki.archlinux.org/title/Security
+pam_pwquality:
+  retry: 3
+  difok: 3
+  minlen: 12
+  minclass: 4
+  gecoscheck: 1
+  dictcheck: 1
+  usercheck: 1
+  enforcing: 1
+  enforce_for_root: 1
+
+################
+# PAM pkcs11
+pam_apt_pkcs11:
+  - libpam-pkcs11
+  - libpam-yubico
+
+# TODO use /etc/security/access.conf to forbid local user to access its machines via SSH
+#      See https://wiki.archlinux.org/title/Security
+# TODO : Remove the usage of /run/motd.dynamic on SSH connection by silenting /etc/motd.d/10-uname

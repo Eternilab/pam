@@ -16,13 +16,7 @@
     - install
 
 ### Configuration
-- name: "Set pwquality module options"
-  ansible.builtin.lineinfile:
-    path: '{{ etc_path }}/pam.d/common-password'
-    regexp: '^password\s+requisite\s+pam_pwquality.so.*$'
-    line: "password       requisite                       pam_pwquality.so {{ pam_options.pwquality }}"
-  become: true
-  tags:
-    - conf
+# PAM configuration will be handled outside PAM files,
+# because these are configured by the auto programme pam-auth-update.
 
 # TODO : check that fprintd is useful on the target system and install that module only if it is.

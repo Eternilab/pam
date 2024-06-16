@@ -1,0 +1,37 @@
+---
+### Installation
+- name: "Be sure pam is installed (APT based)"
+  ansible.builtin.apt:
+    state: "{{ pam_apt_state }}"
+    name: "{{ pam_apt_pwquality }}"
+    autoclean: true
+    autoremove: true
+    force_apt_get: true
+    update_cache: true
+    cache_valid_time: 3600
+    install_recommends: false
+  become: true
+  when: (ansible_facts['pkg_mgr'] == 'apt') and (ansible_facts['distribution'] == 'Debian')
+  tags:
+    - install
+
+### Configuration
+- name: "Create pwquality.conf.d directory if it does not exist"
+  ansible.builtin.file:
+    path: "{{ etc_path }}/security/pwquality.conf.d/"
+    state: directory
+    mode: '0755'
+  become: true
+  tags:
+    - conf
+
+- name: "Set pwquality module options"
+  ansible.builtin.template:
+    src: "quality.conf.j2"
+    dest: "{{ etc_path }}/security/pwquality.conf.d/quality.conf"
+    owner: root
+    group: "{{ root_group }}"
+    mode: '0644'
+  become: true
+  tags:
+    - conf

@@ -1,5 +1,10 @@
 ---
-- name: "Handling pam role"
+- name: "Handling PAM role"
   ansible.builtin.import_tasks: pam.yml
   tags:
+    - pam
+- name: "Handling pwquality for PAM"
+  ansible.builtin.import_tasks: pwquality.yml
+  tags:
+    - pwquality
     - pam
