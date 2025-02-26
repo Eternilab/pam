@@ -10,6 +10,7 @@
     - pam
 - name: "Handling pkcs11 Cards for PAM"
   ansible.builtin.import_tasks: pkcs11.yml
+  when: "'workstations' in group_names"
   tags:
     - pkcs11
     - pam

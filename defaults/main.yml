@@ -31,14 +31,18 @@ pam_pwquality:
 pam_apt_pkcs11:
   - libpam-pkcs11
   - opensc-pkcs11
-  # - libpam-yubico # This lib is not used, because it uses online server validation or challenge-response. As we want to use certificates, then we don't use that lib.
+  # This lib is not used, because it uses online server validation or
+  # challenge-response. As we want to use certificates, then we don't
+  # use that lib.
+  # - libpam-yubico
 
 ### User defined variables for pkcs11 :
 # pkcs11_mapping:
-#   user: "Firstname Lastname"
+#   FLastname: "Firstname Lastname"
 
-
-
-# TODO use /etc/security/access.conf to forbid local user to access its machines via SSH
-#      See https://wiki.archlinux.org/title/Security
-# TODO : Remove the usage of /run/motd.dynamic on SSH connection by silenting /etc/motd.d/10-uname
+# TODO use /etc/security/access.conf to forbid local user to access
+# its machines via SSH
+# See https://wiki.archlinux.org/title/Security
+#
+# TODO : Remove the usage of /run/motd.dynamic on SSH connection by
+# silenting /etc/motd.d/10-uname

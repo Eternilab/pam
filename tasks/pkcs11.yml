@@ -49,3 +49,7 @@
   with_dict: "{{ pkcs11_mapping }}"
   tags:
     - conf
+
+# TODO : copier les certificats et générer le format openssl dans /etc/pam_pkcs11/cacerts/
+
+# TODO : Ajout de la conf de PAM avant la ligne de update-pam-auth
