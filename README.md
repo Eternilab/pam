@@ -18,7 +18,7 @@ Ce rôle ne garanti pas la conformité en cas de modification de ces valeurs, bi
 Ce rôle installe et configure _pam_ , _pkcs11_ and _pwquality_
 _Pam_ (Pluggable Authentication Module) est plusieur suite de bibliothèques cryptographiques qui permettent, à l'admin. du système, de configurer des méthodes d'authentification des utilisateurs.
 Ce rôle est configuré pour qu'il soit conforme au guide
-[GUIDE_LINUX] de l'ANSSI :fr: :
+[GUIDE_HYGIENE_INFORMATIQUE] de l'ANSSI :fr: :
 
 > https://cyber.gouv.fr/publications/FIXME
 
