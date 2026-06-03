@@ -7,6 +7,7 @@ pam_pkg_state: latest
 pam_apt_packages:
   - cracklib-runtime
   - libpam-tmpdir
+  - cracklib-runtime
 pam_pkg_packages:
   - pam
 
@@ -45,4 +46,4 @@ pam_apt_pkcs11:
 # See https://wiki.archlinux.org/title/Security
 #
 # TODO : Remove the usage of /run/motd.dynamic on SSH connection by
-# silenting /etc/motd.d/10-uname
+# silentinlocalg /etc/motd.d/10-uname
